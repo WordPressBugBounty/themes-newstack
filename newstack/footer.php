@@ -31,13 +31,13 @@ $you_missed_enable = esc_attr(get_theme_mod('you_missed_enable','true'));
                <div class="mg-blog-post-3 minh back-img mb-lg-0" 
                             <?php if(has_post_thumbnail()) { ?>
                             style="background-image: url('<?php echo esc_url($url); ?>');" <?php } ?>>
-                            <a class="link-div" href="<?php the_permalink(); ?>"></a>
-                    <div class="mg-blog-inner">
-                      <div class="mg-blog-category">
-                      <?php newsup_post_categories(); ?>
-                      </div>
-                      <h4 class="title"> <a href="<?php the_permalink(); ?>" title="<?php the_title_attribute( array('before' => 'Permalink to: ','after'  => '') ); ?>"> <?php the_title(); ?></a> </h4>
-                      <?php newsup_post_meta(); ?>
+                            <div class="mg-blog-inner">
+                                <div class="mg-blog-category">
+                                    <?php newsup_post_categories(); ?>
+                                </div>
+                                <h4 class="title"> <a href="<?php the_permalink(); ?>" title="<?php the_title_attribute( array('before' => 'Permalink to: ','after'  => '') ); ?>"> <?php the_title(); ?></a> </h4>
+                                <?php newsup_post_meta(); ?>
+                                <a class="link-div" href="<?php the_permalink(); ?>"></a>
                     </div>
                 </div>
             </div>

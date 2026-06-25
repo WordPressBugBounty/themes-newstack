@@ -4,7 +4,7 @@ Theme URI: https://themeansar.com/free-themes/newstack-free-blog-magazine-elemen
 Author: Themeansar
 Author URI: https://themeansar.com
 Description: Newstack is a fast, clean, modern-looking Best Responsive News Magazine WordPress theme. The theme is fully widgetized, so users can manage the content by using easy to use widgets. Newstack is suitable for dynamic news, newspapers, magazine, publishers, blogs, editors, online and gaming magazines, newsportals,personal blogs, newspaper, publishing or review siteand any creative website. Newstack is SEO friendly, WPML,Gutenberg, translation and RTL ready. Live preview : https://newsup.themeansar.com/newstack/ and documentation at https://docs.themeansar.com/docs/newsup/
-Version: 2.7
+Version: 2.8
 Requires PHP: 7.4
 Requires at least: 6.6
 Tested up to: 7.0
@@ -190,7 +190,20 @@ div.mg-latest-news .bn_title span {
 .mg-latest-news-sec .mg-latest-news{
     box-shadow: 0 1px 0 rgba(0, 0, 0, 0.07);
 }
-
+/* youmissed */
+.missed-inner .link-div{
+    z-index: 1;
+}
+.missed-inner .mg-blog-inner :is(.mg-blog-category,.title,.mg-blog-meta){
+    position: relative;
+    z-index: 2;
+}  
+.missed-inner .mg-blog-inner {
+    inset: 0;
+    display: flex;
+    justify-content: flex-end;
+    flex-direction: column;
+}
 /* Animation */
 .mg-latest-news .bn_title .title {
     position: relative;

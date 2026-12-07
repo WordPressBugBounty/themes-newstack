@@ -11,33 +11,27 @@
 
         if(is_front_page() || is_home())
         { 
-         $number_of_posts = '2';
-         $newsup_editor_news_category = newsup_get_option('select_editor_news_category');
-         $newsup_all_posts_main = newsup_get_posts($number_of_posts, $newsup_editor_news_category);
+            $number_of_posts = '2';
+            $newsup_editor_news_category = newsup_get_option('select_editor_news_category');
+            $newsup_all_posts_main = newsup_get_posts($number_of_posts, $newsup_editor_news_category);
         ?>
 
-        <div class="col-md-3">
-            
-            
-               
-                        <?php if ($newsup_all_posts_main->have_posts()) :
-                        while ($newsup_all_posts_main->have_posts()) : $newsup_all_posts_main->the_post();
-                        global $post;
-                        $newsup_url = newsup_get_freatured_image_url($post->ID, 'newsup-slider-full'); ?>
-                        <div class="mg-blog-post lg mins back-img mr-bot30" style="background-image: url('<?php echo esc_url($newsup_url); ?>'); ">
-                                        <a class="link-div" href="<?php the_permalink(); ?>"> </a>
-                                    <article class="bottom">
-                                        <div class="mg-blog-category"> <?php newsup_post_categories(); ?> </div>
-                                        <h4 class="title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h4>
-                                        <?php newsup_post_meta(); ?>
-                                    </article>
-                                </div>
-                        
-                        
-                            
-                        <?php
-    endwhile;
-endif;
+        <div class="col-md-3">              
+            <?php if ($newsup_all_posts_main->have_posts()) :
+            while ($newsup_all_posts_main->have_posts()) : $newsup_all_posts_main->the_post();
+            global $post;
+            $newsup_url = newsup_get_freatured_image_url($post->ID, 'newsup-slider-full'); ?>
+            <div class="mg-blog-post lg mins back-img mr-bot30">
+                <?php newsup_get_freatured_img('', 'medium_large'); ?>
+                <article class="bottom">
+                    <?php newsup_post_categories(); ?>
+                    <h4 class="title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h4>
+                    <?php newsup_post_meta(); ?>
+                </article>
+            </div>                     
+        <?php
+        endwhile;
+    endif;
 wp_reset_postdata();
 ?>
                         
